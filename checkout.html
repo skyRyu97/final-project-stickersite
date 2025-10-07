@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Haven | Checkout</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for consistency */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .header-bg {
+            background-color: #ffffff;
+            border-bottom: 4px solid #fbc71c;
+        }
+        .form-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #e5e7eb;
+            box-shadow: 6px 6px 0px 0px #3f3f46;
+        }
+        .form-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px 0px #3f3f46;
+        }
+        .btn-primary {
+            background-color: #5b21b6; /* Deep Violet */
+            transition: background-color 0.2s;
+            text-shadow: 1px 1px 0px #00000033;
+        }
+        .btn-primary:hover {
+            background-color: #7c3aed;
+        }
+        /* Style for input fields */
+        input[type="text"], input[type="email"], input[type="tel"] {
+            border: 2px solid #e5e7eb;
+            box-shadow: 2px 2px 0px 0px #3f3f46;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus {
+            border-color: #5b21b6;
+            outline: none;
+        }
+        .payment-option {
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .payment-option.selected {
+            border-color: #5b21b6; /* Highlight border in primary color */
+            background-color: #ede9fe; /* Light purple background */
+            box-shadow: 0 0 10px rgba(91, 33, 186, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Primary Header and Navigation -->
+    <header class="header-bg sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Brand Name -->
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-3xl font-black text-indigo-800 tracking-wider">
+                        STICKER<span class="text-yellow-500">HAVEN</span>
+                    </a>
+                </div>
+                <!-- Navigation Links (Simplified for Checkout) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-800 transition duration-150">Home</a>
+                    <a href="cart.html" class="text-gray-600 hover:text-indigo-800 transition duration-150">Cart</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-extrabold text-indigo-900 mb-10 text-center">
+            Final Step: Secure Checkout
+        </h1>
+
+        <!-- Checkout Layout: Address/Payment (Left) and Summary (Right) -->
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- A. Address and Payment Forms (The 8/12 part) -->
+            <div class="lg:w-8/12">
+                <form id="checkout-form" onsubmit="handlePayment(event)">
+                    
+                    <!-- Shipping Address Section -->
+                    <section class="form-card bg-white p-8 rounded-xl mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">1. Shipping Information</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="col-span-1">
+                                <label for="full-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                <input type="text" id="full-name" name="full_name" required class="mt-1 block w-full px-3 py-2 rounded-lg" value="Aarav Sharma">
+                            </div>
+                            <div class="col-span-1">
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="e.g., 9876543210">
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Full Address (House No., Street, Locality)</label>
+                                <input type="text" id="address" name="address" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="123, Sector 15, Vasant Kunj">
+                            </div>
+                            
+                            <div class="col-span-1">
+                                <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                                <input type="text" id="city" name="city" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="New Delhi">
+                            </div>
+                            <div class="col-span-1">
+                                <label for="pincode" class="block text-sm font-medium text-gray-700 mb-1">Pincode</label>
+                                <input type="text" id="pincode" name="pincode" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="110070">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Payment Method Section -->
+                    <section class="form-card bg-white p-8 rounded-xl mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">2. Payment Method</h2>
+
+                        <div class="space-y-4">
+                            <!-- Option 1: Razorpay/Stripe (Simulated) -->
+                            <div class="payment-option selected p-4 rounded-lg flex items-center" data-method="Razorpay">
+                                <input type="radio" name="payment_method" id="pay-online" value="online" checked class="form-radio h-5 w-5 text-indigo-600">
+                                <label for="pay-online" class="ml-3 font-medium text-gray-800 flex items-center">
+                                    Pay Online (Card / UPI / Netbanking)
+                                    <span class="ml-2 bg-green-200 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">Secure</span>
+                                </label>
+                            </div>
+
+                            <!-- Option 2: Cash on Delivery -->
+                            <div class="payment-option p-4 rounded-lg flex items-center" data-method="COD">
+                                <input type="radio" name="payment_method" id="pay-cod" value="cod" class="form-radio h-5 w-5 text-indigo-600">
+                                <label for="pay-cod" class="ml-3 font-medium text-gray-800 flex items-center">
+                                    Cash on Delivery (COD)
+                                    <span class="ml-2 bg-yellow-200 text-yellow-800 text-xs font-semibold px-2 py-0.5 rounded-full">+$50 Fee</span>
+                                </label>
+                            </div>
+
+                            <!-- Note to Examiner/User -->
+                            <p class="text-sm text-gray-500 pt-4">
+                                <span class="font-bold text-indigo-600">Note for Project Demo:</span> We will use a testing (Sandbox) environment for the online payment gateway. No real money will be charged.
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <!-- Hidden input to store total amount before submission -->
+                    <input type="hidden" id="final-amount-input" name="final_amount" value="0"> 
+                </form>
+
+            </div>
+
+            <!-- B. Order Summary (The 4/12 part) -->
+            <div class="lg:w-4/12">
+                <div class="form-card bg-white p-6 rounded-xl shadow-2xl sticky top-20">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Order Summary</h2>
+                    
+                    <div class="space-y-2 text-gray-700">
+                        <div class="flex justify-between">
+                            <span>Items Subtotal</span>
+                            <span id="summary-subtotal">₹0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>GST (18%)</span>
+                            <span id="summary-gst">₹0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Shipping Cost</span>
+                            <span id="summary-shipping">₹0</span>
+                        </div>
+                        <div class="flex justify-between border-t border-gray-300 pt-3 mt-3">
+                            <span class="text-xl font-extrabold">Grand Total</span>
+                            <span id="summary-grand-total" class="text-2xl font-extrabold text-indigo-600">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" form="checkout-form" class="w-full mt-6 py-3 text-lg font-bold rounded-lg text-white btn-primary hover:shadow-xl shadow-md transform hover:scale-[1.01]">
+                        Place Order & Pay <span id="payment-label">₹0</span>
+                    </button>
+                    
+                    <div id="checkout-message" class="mt-4 text-center text-sm font-medium text-red-600 hidden"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 Sticker Haven. CSE Project Demo.</p>
+            <p class="mt-2">
+                <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a> | 
+                <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // CLIENT-SIDE LOGIC FOR CHECKOUT AND CALCULATIONS
+        const CART_KEY = 'stickerHavenCart';
+        
+        // --- Core Data Load ---
+        function loadCart() {
+            const cart = localStorage.getItem(CART_KEY);
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        // --- Calculation Functions ---
+        function calculateSummary(cart) {
+            let subtotal = 0;
+            let totalItems = 0;
+            
+            cart.forEach(item => {
+                subtotal += item.price * item.qty;
+                totalItems += item.qty;
+            });
+
+            const GST_RATE = 0.18; // 18% GST
+            const COD_FEE = 50; // Cash on Delivery fee
+
+            const gstAmount = Math.round(subtotal * GST_RATE);
+            const isCOD = document.getElementById('pay-cod').checked;
+            
+            // Shipping Logic
+            let shipping = 0; 
+            if (subtotal < 500) {
+                shipping = 50; // Charge shipping if total is below 500
+            }
+
+            // Add COD fee if applicable
+            if (isCOD) {
+                shipping += COD_FEE;
+            } else if (subtotal >= 500) {
+                shipping = 0; // Free shipping logic
+            }
+            
+            const grandTotal = subtotal + gstAmount + shipping;
+
+            return { subtotal, gstAmount, shipping, grandTotal, totalItems, isCOD };
+        }
+
+        // --- Rendering Functions ---
+        function renderSummary() {
+            const cart = loadCart();
+            const { subtotal, gstAmount, shipping, grandTotal, totalItems, isCOD } = calculateSummary(cart);
+
+            // Update UI elements
+            document.getElementById('summary-subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('summary-gst').textContent = `₹${gstAmount}`;
+            document.getElementById('summary-shipping').textContent = `₹${shipping}`;
+            document.getElementById('summary-grand-total').textContent = `₹${grandTotal}`;
+            
+            // Update the button text
+            document.getElementById('payment-label').textContent = `₹${grandTotal}`;
+
+            // Update the hidden input field for form submission
+            document.getElementById('final-amount-input').value = grandTotal; 
+            
+            // Update the header badge (always good practice)
+            updateCartBadge(cart.reduce((sum, item) => sum + item.qty, 0));
+        }
+
+        function updateCartBadge(totalItems) {
+            const badge = document.getElementById('cart-count-badge');
+            if (badge) {
+                badge.textContent = totalItems;
+            }
+        }
+
+        function togglePaymentOption(selectedElement) {
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            selectedElement.classList.add('selected');
+            // Re-render summary to update shipping/COD fees immediately
+            renderSummary(); 
+        }
+
+        // --- Main Event Handler ---
+        function handlePayment(event) {
+            event.preventDefault();
+            const form = event.target;
+            
+            const cart = loadCart();
+            const summary = calculateSummary(cart);
+
+            if (cart.length === 0) {
+                alertMessage("Error: Your cart is empty. Please add items first.", true);
+                return;
+            }
+            
+            const paymentMethod = form.elements.payment_method.value;
+            
+            displayMessage(`Preparing Order for submission... Method: ${paymentMethod}. Total: ₹${summary.grandTotal}`, false);
+
+            // 1. --- Backend API Call Simulation ---
+            // In a real project, all form data (name, address, cart data) is sent to the backend here.
+            
+            setTimeout(() => {
+                if (paymentMethod === 'online') {
+                    // 2. --- Online Payment Flow (Razorpay/Stripe Sandbox) ---
+                    // The backend would initiate the payment session and return a unique Order ID.
+                    // The frontend would then launch the payment gateway pop-up using that Order ID.
+                    alertMessage("Launching Payment Gateway pop-up... (Using test keys)", false);
+                    
+                    // Simulated Success After 3 seconds
+                    setTimeout(() => {
+                        alertMessage("Payment Successful! Your order is confirmed.", false);
+                        // Clear cart after success
+                        localStorage.removeItem(CART_KEY); 
+                        updateCartBadge(0);
+                        // Redirect to a thank you page (not coded yet)
+                    // Original redirection line causing the error:
+                    // window.location.href = 'index.html'; 
+                    // FIX: Use an absolute path /index.html
+                    window.location.href = '/index.html';
+
+                    }, 3000);
+
+                } else if (paymentMethod === 'cod') {
+                    // 2. --- COD Flow ---
+                    // The backend logs the order immediately and sets the status to 'Pending COD'.
+                    alertMessage("Order Placed Successfully! Will be delivered soon.", false);
+                    localStorage.removeItem(CART_KEY); 
+                    updateCartBadge(0);
+                    // Original redirection line causing the error:
+                    // window.location.href = 'index.html'; 
+                    // FIX: Use an absolute path /index.html
+                    window.location.href = '/index.html';
+                }
+            }, 1500);
+        }
+        
+        // --- Utility for Messages (copied from login.html) ---
+        function displayMessage(text, isError = true) {
+            const element = document.getElementById('checkout-message');
+            element.textContent = text;
+            element.classList.remove('hidden');
+            element.classList.toggle('text-red-600', isError);
+            element.classList.toggle('text-green-600', !isError);
+        }
+
+        function alertMessage(text, isError = true) {
+            const messageArea = document.createElement('div');
+            messageArea.className = `fixed bottom-5 right-5 ${isError ? 'bg-red-500' : 'bg-green-500'} text-white px-4 py-2 rounded-lg shadow-xl z-50 transition-opacity duration-300`;
+            messageArea.textContent = text;
+            
+            document.body.appendChild(messageArea);
+
+            setTimeout(() => {
+                messageArea.style.opacity = '0';
+            }, 3000);
+            setTimeout(() => {
+                messageArea.remove();
+            }, 3300);
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSummary();
+            
+            // Set up event listeners for payment option toggling
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    // Check the radio button inside the div
+                    option.querySelector('input[type="radio"]').checked = true;
+                    togglePaymentOption(option);
+                });
+            });
+
+            // If cart is empty, redirect user back
+            if (loadCart().length === 0) {
+                alertMessage("Cart is empty! Redirecting to home.", true);
+                setTimeout(() => {
+                    // Original redirection line causing the error:
+                    // window.location.href = 'index.html';
+                    // FIX: Use an absolute path /index.html
+                    window.location.href = '/index.html';
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

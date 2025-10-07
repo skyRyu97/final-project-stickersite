@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Haven | Your Cart</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a mature cartoon aesthetic */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* Soft Off-White/Light Gray */
+        }
+        .header-bg {
+            background-color: #ffffff;
+            border-bottom: 4px solid #fbc7f1c; /* Cartoon-style accent line */
+        }
+        .btn-primary {
+            background-color: #5b21b6; /* Deep Violet */
+            transition: background-color 0.2s;
+            text-shadow: 1px 1px 0px #00000033; /* Soft text shadow */
+            box-shadow: 4px 4px 0px 0px #3f3f46; /* Cartoon shadow */
+        }
+        .btn-primary:hover {
+            background-color: #7c3aed; /* Lighter Violet on hover */
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0px 0px #3f3f46;
+        }
+        .cart-item-card {
+            border: 2px solid #e5e7eb;
+            box-shadow: 4px 4px 0px 0px #a1a1aa; /* Light shadow for list items */
+        }
+        .quantity-btn {
+            border: 1px solid #d1d5db;
+        }
+        .icon-container {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Primary Header and Navigation (Consistent Layout) -->
+    <header class="header-bg sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Brand Name -->
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-3xl font-black text-indigo-800 tracking-wider">
+                        STICKER<span class="text-yellow-500">HAVEN</span>
+                    </a>
+                </div>
+
+                <!-- Action Buttons & Icons (Login/Cart) -->
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="hidden sm:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white btn-primary shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login / Register
+                    </a>
+                    
+                    <!-- Cart Link (Active on this page) -->
+                    <a href="#" class="p-2 rounded-full bg-yellow-200 relative cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-indigo-800"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.15"/></svg>
+                        <span id="cart-count-badge" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <h1 class="text-4xl font-extrabold text-indigo-900 mb-8 border-b-4 border-yellow-500 pb-3">Your Sticker Haul</h1>
+
+        <!-- Cart Layout: Grid for Cart Items and Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            
+            <!-- Column 1 & 2: Cart Items List -->
+            <div class="lg:col-span-2 space-y-4" id="cart-items-container">
+                <!-- Cart items will be injected here by JavaScript -->
+            </div>
+
+            <!-- Column 3: Order Summary -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-xl cart-item-card sticky top-20 h-fit">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Order Summary</h2>
+                
+                <div class="space-y-3 text-lg">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span id="subtotal" class="font-medium">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Shipping:</span>
+                        <span id="shipping" class="font-medium text-green-600">FREE</span>
+                    </div>
+                    <div class="flex justify-between border-t pt-4 font-extrabold text-xl text-indigo-800">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+
+                <p class="text-sm text-gray-500 mt-4">Taxes (GST) calculated at checkout.</p>
+                
+                <!-- Proceed to Checkout Button -->
+                <button 
+                    id="checkout-button" 
+                    onclick="window.location.href='checkout.html'; return false;" 
+                    class="w-full mt-6 px-6 py-3 text-lg font-bold rounded-lg text-white btn-primary hover:shadow-lg transition duration-150"
+                    disabled>
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty Cart Message Placeholder -->
+        <div id="empty-cart-message" class="hidden text-center py-20 bg-white rounded-xl shadow-lg mt-12 border-4 border-dashed border-gray-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 text-gray-400 mx-auto mb-4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            <h2 class="text-3xl font-bold text-gray-700 mb-2">Your cart is feeling lonely!</h2>
+            <p class="text-lg text-gray-500">Time to fill it with some awesome stickers.</p>
+            <a href="index.html" class="mt-4 inline-block px-6 py-3 text-sm font-bold rounded-lg text-white btn-primary">
+                Browse Stickers &rarr;
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 Sticker Haven. CSE Project Demo.</p>
+            <p class="mt-2">
+                <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a> | 
+                <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const CART_KEY = 'stickerHavenCart';
+        
+        function loadCart() {
+            const cart = localStorage.getItem(CART_KEY);
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            renderCart(); // Re-render the cart every time it changes
+        }
+
+        // --- Core Rendering Functions ---
+
+        function updateCartBadge(cart) {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-count-badge');
+            if (badge) {
+                badge.textContent = totalItems;
+            }
+        }
+
+        function calculateSummary(cart) {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shippingCost = 0; // Free shipping for the demo
+            const total = subtotal + shippingCost;
+            
+            document.getElementById('subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('total').textContent = `₹${total.toFixed(2)}`;
+            
+            const checkoutButton = document.getElementById('checkout-button');
+            const cartContainer = document.getElementById('cart-items-container');
+            const emptyMessage = document.getElementById('empty-cart-message');
+
+            if (cart.length === 0) {
+                checkoutButton.disabled = true;
+                checkoutButton.classList.add('opacity-50');
+                cartContainer.classList.add('hidden');
+                emptyMessage.classList.remove('hidden');
+            } else {
+                checkoutButton.disabled = false;
+                checkoutButton.classList.remove('opacity-50');
+                cartContainer.classList.remove('hidden');
+                emptyMessage.classList.add('hidden');
+            }
+        }
+
+        function renderCart() {
+            const cart = loadCart();
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = ''; 
+
+            if (cart.length > 0) {
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item-card bg-white rounded-xl p-4 sm:p-6 flex items-center justify-between transition-all duration-300';
+                    itemElement.innerHTML = `
+                        <div class="flex items-center space-x-4 w-full">
+                            <!-- Sticker Icon/Image Placeholder -->
+                            <div class="icon-container ${item.image} rounded-lg flex-shrink-0">
+                                <span class="text-xl font-bold text-gray-800">S${item.id}</span>
+                            </div>
+                            
+                            <!-- Item Details -->
+                            <div class="flex-grow">
+                                <h3 class="text-lg font-bold text-gray-800">${item.name}</h3>
+                                <p class="text-sm text-gray-500">Price: ₹${item.price.toFixed(2)} / each</p>
+                            </div>
+
+                            <!-- Quantity Controls -->
+                            <div class="flex items-center space-x-2 flex-shrink-0">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="quantity-btn p-1 rounded-md text-gray-700 hover:bg-gray-100">-</button>
+                                <span class="w-8 text-center font-medium">${item.qty}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="quantity-btn p-1 rounded-md text-gray-700 hover:bg-gray-100">+</button>
+                            </div>
+
+                            <!-- Total Price -->
+                            <div class="text-right flex-shrink-0 w-24">
+                                <span class="text-xl font-extrabold text-indigo-600">₹${(item.price * item.qty).toFixed(2)}</span>
+                            </div>
+
+                            <!-- Remove Button -->
+                            <button onclick="removeItem(${item.id})" class="text-red-500 hover:text-red-700 p-2 ml-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(itemElement);
+                });
+            }
+            
+            // Always update summary and badge after rendering
+            calculateSummary(cart);
+            updateCartBadge(cart);
+        }
+
+        // --- Cart Management Functions ---
+
+        window.updateQuantity = function(productId, delta) {
+            let cart = loadCart();
+            const itemIndex = cart.findIndex(item => item.id === productId);
+
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += delta;
+                
+                if (cart[itemIndex].qty <= 0) {
+                    // If quantity drops to zero, remove item
+                    cart.splice(itemIndex, 1);
+                }
+                saveCart(cart);
+            }
+        };
+
+        window.removeItem = function(productId) {
+            let cart = loadCart();
+            const initialLength = cart.length;
+            
+            // Filter out the item with the matching ID
+            cart = cart.filter(item => item.id !== productId);
+            
+            if (cart.length < initialLength) {
+                saveCart(cart);
+            }
+        };
+
+
+        // --- Initialization ---
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+</html>

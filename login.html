@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Haven | Login</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles copied from index.html for consistency */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* Soft Off-White/Light Gray */
+        }
+        .header-bg {
+            background-color: #ffffff;
+            border-bottom: 4px solid #fbc71c; /* Cartoon-style accent line */
+        }
+        .form-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #e5e7eb; /* Soft border */
+            box-shadow: 6px 6px 0px 0px #3f3f46; /* Cartoon shadow effect */
+        }
+        .form-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px 0px #3f3f46;
+        }
+        .btn-primary {
+            background-color: #5b21b6; /* Deep Violet */
+            transition: background-color 0.2s;
+            text-shadow: 1px 1px 0px #00000033; /* Soft text shadow */
+        }
+        .btn-primary:hover {
+            background-color: #7c3aed; /* Lighter Violet on hover */
+        }
+        .tab-active {
+            border-bottom: 4px solid #5b21b6;
+            color: #5b21b6;
+            font-weight: bold;
+        }
+        /* Style for input fields */
+        input[type="email"], input[type="password"], input[type="text"] {
+            border: 2px solid #e5e7eb;
+            box-shadow: 2px 2px 0px 0px #3f3f46;
+        }
+        input[type="email"]:focus, input[type="password"]:focus, input[type="text"]:focus {
+            border-color: #5b21b6;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Primary Header and Navigation (Copied from index.html) -->
+    <header class="header-bg sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Brand Name -->
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-3xl font-black text-indigo-800 tracking-wider">
+                        STICKER<span class="text-yellow-500">HAVEN</span>
+                    </a>
+                </div>
+
+                <!-- Main Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-800 transition duration-150">Home</a>
+                    <a href="#" class="text-gray-600 hover:text-indigo-800 transition duration-150">Shop All</a>
+                    <a href="#" class="text-gray-600 hover:text-indigo-800 transition duration-150">New Arrivals</a>
+                </nav>
+
+                <!-- Action Buttons & Icons (Login/Cart) -->
+                <div class="flex items-center space-x-4">
+                    <!-- Login/Register Link (Current Page Highlighted) -->
+                    <a href="login.html" class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg text-white btn-primary shadow-md">
+                        <!-- User Icon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login / Register
+                    </a>
+                    
+                    <!-- Cart Link (Future Page) -->
+                    <a href="cart.html" class="p-2 rounded-full hover:bg-yellow-100 transition duration-150 relative">
+                        <!-- Shopping Cart Icon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-indigo-800"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.15"/></svg>
+                        <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-extrabold text-indigo-900 mb-8 text-center">
+            Welcome Back! Join the Sticker Club
+        </h1>
+
+        <!-- Mobile Tabs for Switching Forms -->
+        <div class="sm:hidden flex justify-center space-x-4 mb-6">
+            <button id="login-tab" class="py-2 px-4 text-gray-600 tab-active" onclick="showForm('login')">
+                Login
+            </button>
+            <button id="register-tab" class="py-2 px-4 text-gray-600" onclick="showForm('register')">
+                Register
+            </button>
+        </div>
+
+        <!-- Form Container: Side-by-Side on Desktop, Stacked on Mobile -->
+        <div class="flex flex-col sm:flex-row gap-8">
+
+            <!-- 1. Login Form -->
+            <div id="login-form-container" class="w-full sm:w-1/2 form-card bg-white rounded-xl p-8 shadow-2xl">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Existing Users</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="login-email" name="email" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="your.email@example.com">
+                    </div>
+                    <div class="mb-6">
+                        <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="login-password" name="password" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="••••••••">
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 text-lg font-bold rounded-lg text-white btn-primary hover:shadow-xl shadow-md transform hover:scale-[1.01]">
+                        Login to Account
+                    </button>
+                    <p class="text-center text-sm mt-4 text-indigo-600 cursor-pointer hover:underline" onclick="showForm('register')">
+                        New user? Create an account.
+                    </p>
+                    <div id="login-message" class="mt-4 text-center text-sm font-medium text-red-600 hidden"></div>
+                </form>
+            </div>
+
+            <!-- 2. Register Form -->
+            <div id="register-form-container" class="w-full sm:w-1/2 form-card bg-white rounded-xl p-8 shadow-2xl hidden sm:block">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">New Member Sign-Up</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="mb-4">
+                        <label for="register-username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                        <input type="text" id="register-username" name="username" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="Unique Username">
+                    </div>
+                    <div class="mb-4">
+                        <label for="register-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="register-email" name="email" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="your.email@example.com">
+                    </div>
+                    <div class="mb-4">
+                        <label for="register-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="register-password" name="password" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="At least 6 characters">
+                    </div>
+                    <div class="mb-6">
+                        <label for="register-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" name="confirm-password" required class="mt-1 block w-full px-3 py-2 rounded-lg" placeholder="Repeat Password">
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 text-lg font-bold rounded-lg text-white btn-primary hover:shadow-xl shadow-md transform hover:scale-[1.01]">
+                        Create Account
+                    </button>
+                    <div id="register-message" class="mt-4 text-center text-sm font-medium text-red-600 hidden"></div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Simple Footer (Copied from index.html) -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 Sticker Haven. CSE Project Demo.</p>
+            <p class="mt-2">
+                <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a> | 
+                <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // CLIENT-SIDE JAVASCRIPT LOGIC
+
+        // 1. Mobile Tab Switching Logic
+        function showForm(formType) {
+            const loginForm = document.getElementById('login-form-container');
+            const registerForm = document.getElementById('register-form-container');
+            const loginTab = document.getElementById('login-tab');
+            const registerTab = document.getElementById('register-tab');
+
+            if (formType === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginTab.classList.add('tab-active');
+                registerTab.classList.remove('tab-active');
+            } else if (formType === 'register') {
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                registerTab.classList.add('tab-active');
+                loginTab.classList.remove('tab-active');
+            }
+        }
+        
+        // On page load, if the screen is small, ensure only one form is visible
+        document.addEventListener('DOMContentLoaded', () => {
+             if (window.innerWidth < 640) { // Tailwind's 'sm' breakpoint
+                showForm('login');
+            }
+        });
+
+
+        // 2. Form Submission Handlers (Frontend Validation only - Backend needed for real logic)
+
+        function displayMessage(id, text, isError = true) {
+            const element = document.getElementById(id);
+            element.textContent = text;
+            element.classList.remove('hidden');
+            element.classList.toggle('text-red-600', isError);
+            element.classList.toggle('text-green-600', !isError);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            // *** IMPORTANT: In the final project, this is where you would send a request to your Python/Java Backend API. ***
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            // Simple client-side validation check
+            if (password.length < 6) {
+                displayMessage('login-message', 'Password must be at least 6 characters long.', true);
+                return;
+            }
+
+            // Simulate successful login attempt
+            displayMessage('login-message', `Logging in ${email}... (API request pending)`, false);
+            
+            // Simulating a redirect after successful login
+            setTimeout(() => {
+                // window.location.href = 'index.html'; // Actual redirect logic
+                displayMessage('login-message', `SUCCESS! Redirecting now.`, false);
+            }, 1500);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            // *** IMPORTANT: In the final project, this is where you would send a request to your Python/Java Backend API. ***
+
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+
+            // Simple client-side validation check
+            if (password !== confirmPassword) {
+                displayMessage('register-message', 'Error: Passwords do not match.', true);
+                return;
+            }
+            if (password.length < 6) {
+                displayMessage('register-message', 'Error: Password must be at least 6 characters long.', true);
+                return;
+            }
+
+            // Simulate successful registration attempt
+            displayMessage('register-message', 'Registering user... (API request pending)', false);
+
+            // Simulating a successful backend response
+            setTimeout(() => {
+                displayMessage('register-message', 'Registration Successful! Please log in.', false);
+                // After successful registration, switch back to login tab on mobile
+                if (window.innerWidth < 640) {
+                     showForm('login');
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
